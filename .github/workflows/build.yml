@@ -18,6 +18,11 @@ jobs:
           F=$(find project -name settings.gradle.kts | head -1)
           echo "Found: $F"
           echo "PROJECT_DIR=$(dirname "$F")" >> $GITHUB_ENV
+      - name: Apply fixes
+        run: |
+          F="$PROJECT_DIR/app/src/main/java/com/chessjarvis/app/StockfishEngine.kt"
+          sed -i 's/current?\.onUpdate(/current?.onUpdate?.invoke(/' "$F"
+          if [ -d overrides ]; then cp -r overrides/. "$PROJECT_DIR"/; fi
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
